@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.sqlite*
+*.key
+.env*
+vendor/
+__pycache__/
+*.pyc
+
+*.vault
+*.db
+*.log
+*.apk

@@ -1,0 +1,82 @@
+{
+  "name": "soul-chat-assistant",
+  "version": "1.0.0",
+  "description": "Windows 上的 Soul 聊天助手，支持自动匹配、招呼和消息回复",
+  "author": "作者QQ：230154231",
+  "private": true,
+  "main": "src/main/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/core.test.cjs tests/mobile-session.test.cjs tests/soul.test.cjs tests/soul-scenarios.test.cjs",
+    "test:live": "node tests/live.cjs",
+    "test:ui": "node tests/ui.cjs",
+    "test:android:bridge": "python -B -m unittest discover -s tests -p *bridge_test.py",
+    "test:android:e2e": "node tests/mobile-e2e.cjs",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "minimatch@9": "11.0.10",
+      "minimatch@10": "11.0.10",
+      "tar@7": "8.0.5"
+    }
+  },
+  "build": {
+    "appId": "work.xingliao.soulchatassistant",
+    "productName": "Soul 聊天助手",
+    "executableName": "SoulChatAssistant",
+    "artifactName": "Soul-Chat-Assistant-Setup-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "!src/mobile/fixture/**",
+      "!**/__pycache__/**",
+      "!**/*.{pyc,pyo,log,db,sqlite,sqlite3,vault,key}",
+      "!**/.env*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/android-python",
+        "to": "android-python",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.{pyc,pyo,log,db,sqlite,sqlite3,vault}",
+          "!**/.env",
+          "!**/.env.*",
+          "!**/xingliao.key",
+          "!**/*.{key,pfx,p12}",
+          "!**/__install__.json"
+        ]
+      }
+    ],
+    "asar": false,
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false
+    },
+    "npmRebuild": false
+  }
+}
